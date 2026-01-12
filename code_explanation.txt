@@ -1,0 +1,92 @@
+# Documentación del Código - Netuno Cloud Storage App
+
+Este documento detalla la funcionalidad de los principales archivos y funciones de la aplicación Flutter.
+
+## Archivos Principales
+
+### `lib/main.dart`
+- **`main()`**: Punto de entrada de la aplicación. Ejecuta `runApp` con `MyApp`.
+- **`MyApp`**: Widget raíz. Configura el `MaterialApp`, define el título, desactiva el banner de debug y, lo más importante, envuelve la navegación en un `AnimatedBuilder` que escucha al `ThemeController` para manejar el cambio dinámico entre Tema Claro y Oscuro. Define los temas visuales (`theme` y `darkTheme`) usando `ThemeData` y `ColorScheme`. Asigna `AuthPage` como la pantalla inicial (`home`).
+
+### `lib/shared/theme/theme_controller.dart`
+- **`ThemeController`**: Clase Singleton que gestiona el estado del tema de la aplicación (Claro/Oscuro/Sistema). Extiende `ChangeNotifier`.
+    - **`themeMode`**: Getter que devuelve el modo actual del tema.
+    - **`setThemeMode(ThemeMode mode)`**: Actualiza el modo del tema y notifica a los listeners (`main.dart`) para reconstruir la UI.
+    - **`setThemeFromSelection(String selection)`**: Método auxiliar que convierte la selección textual del usuario ("Oscuro", "Claro") al enum `ThemeMode` correspondiente.
+    - **`currentSelection`**: Devuelve el nombre legible del tema actual para mostrarlo en la UI.
+
+### `lib/shared/styles/app_colors.dart`
+- **`AppColors`**: Clase que define las constantes de color estáticas usadas en la aplicación. *Nota: Con la implementación del Dark Mode, muchos widgets ahora prefieren usar `Theme.of(context)` en lugar de estas constantes directas, pero siguen sirviendo como base o fallback.*
+
+### `lib/shared/styles/text_styles.dart`
+- **`TextStyles`**: Clase utilitaria para definir estilos de texto consistente (tipografía Plus Jakarta Sans).
+
+---
+
+## Features: Autenticación (`features/auth`)
+
+### `auth_page.dart`
+- **`AuthPage`**: Pantalla de Login/Registro. Contiene inputs para email y contraseña y el botón de acción principal.
+- **`_login()`**: Función simulada que navega al usuario a `HomePage` cuando se presiona el botón "Log In".
+
+---
+
+## Features: Home (`features/home`)
+
+### `features/home/presentation/pages/home_page.dart`
+- **`HomePage`**: Widget principal (`StatefulWidget`) que contiene la estructura de navegación inferior (`Scaffold`).
+    - **`_views`**: Lista de Widgets que se muestran en el cuerpo principal según la pestaña seleccionada (`HomeView`, `MyFilesView`, `SettingsView`).
+    - **`bottomNavigationBar`**: Instancia de `HomeBottomNavBar` que maneja la navegación.
+    - **`onTap`**: Callback de navegación. Maneja lógica especial para el índice 2 (Botón "+"): en lugar de cambiar de pantalla, abre el selector de archivos (`FilePicker`).
+
+### `features/home/presentation/pages/home_view.dart`
+- **`HomeView`**: Vista de "Inicio" o Dashboard. Muestra el encabezado (`HomeHeader`), barra de búsqueda (`HomeSearchBar`) y la lista de archivos recientes.
+
+### `features/home/presentation/pages/my_files_view.dart`
+- **`MyFilesView`**: Vista de "Mis Archivos".
+    - **Estructura**: `CustomHeader` -> `HomeSearchBar` -> `FileActionButtons` -> Lista de Archivos (`FileListItem`).
+    - **`_selectedIndices`**: Maneja el estado de selección múltiple de archivos.
+    - **`_toggleSelection`**: Función para marcar/desmarcar archivos.
+
+### `features/home/presentation/pages/settings_view.dart`
+- **`SettingsView`**: Pantalla de Configuración.
+    - **`_buildSettingItem`**: Construye elementos de lista configurables.
+    - **`_showThemeDialog`**: Muestra un cuadro de diálogo (`AlertDialog`) con radio buttons para que el usuario elija entre "Oscuro", "Claro" o "Predeterminado del sistema". Llama a `ThemeController` para aplicar el cambio inmediatamente.
+
+### `features/home/presentation/pages/task_management_page.dart`
+- **`TaskManagementPage`**: Pantalla de Gestión de Tareas (accesible desde el menú de perfil).
+    - Muestra filtros (Chips) y una lista de tareas.
+
+---
+
+## Widgets Reutilizables (`features/home/presentation/widgets`)
+
+### `home_bottom_nav_bar.dart`
+- **`HomeBottomNavBar`**: Barra de navegación inferior personalizada.
+    - Adapta sus colores (fondo, iconos) dinámicamente según el `Theme` (Dark/Light).
+    - El botón central ("+") tiene un estilo destacado.
+
+### `custom_header.dart`
+- **`CustomHeader`**: Encabezado genérico usado en varias pantallas (`SettingsView`, `TaskManagementPage`, `MyFilesView`).
+    - Incluye botón de atrás (si es navegable), título y botón de menú hamburguesa.
+    - Abre `ProfileMenuBottomSheet` al tocar el menú.
+
+### `file_action_buttons.dart`
+- **`FileActionButtons`**: Fila de botones de acción rápida en "Mis Archivos" (Subir, Carpeta, etc.).
+    - Botón "Upload": Integrado con `file_picker` para abrir el selector de archivos del sistema.
+    - Botón "More": Abre `FileActionMoreBottomSheet`.
+
+### `file_list_item.dart`
+- **`FileListItem`**: Representación visual de un archivo en la lista vertical. Incluye checkbox de selección y botón de "más opciones". Adapta sus colores al tema actual.
+
+### `recent_file_item.dart`
+- **`RecentFileItem`**: Widget tipo tarjeta para archivos recientes en el Dashboard.
+
+### `file_options_bottom_sheet.dart`
+- **`FileOptionsBottomSheet`**: Hoja inferior con opciones para un archivo específico (Abrir, Compartir, Borrar, etc.).
+
+### `file_action_more_bottom_sheet.dart`
+- **`FileActionMoreBottomSheet`**: Hoja inferior con acciones adicionales generales (Mover, Renombrar, etc.).
+
+### `profile_menu_bottom_sheet.dart`
+- **`ProfileMenuBottomSheet`**: Menu lateral (o inferior) de perfil. Permite navegar a "Task Management" o cerrar sesión.
