@@ -8,8 +8,8 @@ class AppColors {
   static const Color textWhite = Color(0xFFFFFFFF);
   static const Color vectorBorder = Color(0xFF14D8F9);
   static const Color darkText = Color(0xFF0D141C);
-  
-  // Home Screen Colors
+  static const Color progress = Color(0xFF14D8F9);
+  // colores del Home Screen 
   static const Color homeBackground = Color(0xFFF7FAFC);
   static const Color progressBackground = Color(0xFFFAFFFF);
   static const Color iconColor = Color(0xFF0D141C);

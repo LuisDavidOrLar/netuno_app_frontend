@@ -5,11 +5,13 @@ import '../../../../shared/styles/text_styles.dart';
 class CustomTextField extends StatelessWidget {
   final String hintText;
   final bool isPassword;
+  final TextEditingController? controller; //*
 
   const CustomTextField({
     super.key,
     required this.hintText,
     this.isPassword = false,
+    this.controller, //*
   });
 
   @override
@@ -21,6 +23,7 @@ class CustomTextField extends StatelessWidget {
       ),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4), 
       child: TextField(
+        controller: controller, //*
         obscureText: isPassword,
         style: TextStyles.inputText.copyWith(color: AppColors.darkText), 
         decoration: InputDecoration(

@@ -1,16 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'features/auth/presentation/pages/auth_page.dart';
+import 'features/home/presentation/pages/home_page.dart'; //*
+import 'features/auth/presentation/providers/auth_providers.dart'; //*
 import 'shared/theme/theme_controller.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const ProviderScope(child: MyApp()));
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends ConsumerWidget { //*
   const MyApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) { //*
+    final authState = ref.watch(authProvider); //*
+
     return AnimatedBuilder(
       animation: ThemeController(),
       builder: (context, child) {
@@ -43,7 +48,11 @@ class MyApp extends StatelessWidget {
             ),
             iconTheme: const IconThemeData(color: Colors.white),
           ),
-          home: const AuthPage(),
+          home: authState.when( //*
+            data: (user) => user != null ? HomePage() : AuthPage(), //*
+            loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())), //*
+            error: (e, s) => AuthPage(), //*
+          ),
         );
       },
     );

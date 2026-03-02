@@ -18,9 +18,7 @@ class MyFilesHeader extends StatelessWidget {
             icon: const Icon(Icons.arrow_back),
             color: AppColors.darkText,
             onPressed: () {
-              // Navigation logic if needed, or if it's just a tab switch it might not do anything
-              // For now, let's assume it goes back to Home tab
-              // But strictly speaking, tabs don't have "back" to other tabs in standard nav
+
             },
           ),
           Text(

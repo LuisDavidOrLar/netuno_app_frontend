@@ -2,21 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../shared/styles/app_colors.dart';
 import 'file_options_bottom_sheet.dart';
+import '../../../../shared/utils/date_formatter.dart';
+import '../../domain/models/file_metadata.dart';
 
 class FileListItem extends StatelessWidget {
   final IconData icon;
-  final String title;
-  final String date;
+  final FileMetadata file;
   final bool isSelected;
   final VoidCallback onToggleSelection;
+  final VoidCallback onTap;
 
   const FileListItem({
     super.key,
     required this.icon,
-    required this.title,
-    required this.date,
+    required this.file,
     this.isSelected = false,
     required this.onToggleSelection,
+    required this.onTap,
   });
 
   @override
@@ -54,38 +56,41 @@ class FileListItem extends StatelessWidget {
           
           // Info
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: GoogleFonts.plusJakartaSans(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                    color: Theme.of(context).textTheme.bodyMedium?.color,
+            child: GestureDetector(
+              onTap: onTap,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    file.name,
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                      color: Theme.of(context).textTheme.bodyMedium?.color,
+                    ),
                   ),
-                ),
-                Text(
-                  date,
-                  style: GoogleFonts.plusJakartaSans(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.blueIcon,
+                  Text(
+                    file.isFolder ? 'Carpeta' : DateFormatter.format(file.lastModified),
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.blueIcon,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
           
           // More Options
           IconButton(
             icon: const Icon(Icons.more_vert),
-            onPressed: () {
+             onPressed: () {
                showModalBottomSheet(
                 context: context,
                 backgroundColor: Colors.transparent,
                 isScrollControlled: true,
-                builder: (context) => const FileOptionsBottomSheet(),
+                builder: (context) => FileOptionsBottomSheet(file: file),
               );
             },
             color: Theme.of(context).iconTheme.color ?? Theme.of(context).textTheme.bodyMedium?.color,

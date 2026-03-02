@@ -16,7 +16,7 @@ class ThemeController extends ChangeNotifier {
     }
   }
 
-  // Helper to convert string from settings to ThemeMode
+  //convertir un string a ThemeMode
   void setThemeFromSelection(String selection) {
     switch (selection) {
       case 'Oscuro':

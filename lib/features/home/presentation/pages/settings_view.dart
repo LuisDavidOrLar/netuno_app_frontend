@@ -13,15 +13,9 @@ class SettingsView extends StatefulWidget {
 }
 
 class _SettingsViewState extends State<SettingsView> {
-  // We don't need local state for _selectedTheme if we listen to controller, 
-  // but for simplicity let's use the controller getter or just listen.
-  
+
   @override
   Widget build(BuildContext context) {
-    // If we want the UI to update when theme changes, we should wrap or just rely on parent rebuild?
-    // SettingsView is inside HomePage... which is not listening.
-    // We should use AnimatedBuilder here too or just setState when we change it.
-    // The dialog updates the controller.
     
     return AnimatedBuilder(
       animation: ThemeController(),
@@ -85,15 +79,12 @@ class _SettingsViewState extends State<SettingsView> {
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        // Use StatefulWidget inside dialog to handle local state change if needed, 
-        // but here we might want to update parent state.
-        // Simple dialog with radio buttons.
+
         String tempSelectedTheme = ThemeController().currentSelection;
         
         return StatefulBuilder(
           builder: (context, setState) {
             return AlertDialog(
-              // backgroundColor: const Color(0xFF303030), // Let Theme handle it
               title: Text(
                   'Elegir tema', 
                   style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color, fontSize: 20, fontWeight: FontWeight.normal)
@@ -137,7 +128,7 @@ class _SettingsViewState extends State<SettingsView> {
       onChanged: (value) {
         if (value != null) onChanged(value);
       },
-      activeColor: const Color(0xFF8AB4F8), // Blue accent
+      activeColor: const Color(0xFF8AB4F8), 
       contentPadding: EdgeInsets.zero,
       controlAffinity: ListTileControlAffinity.leading,
     );

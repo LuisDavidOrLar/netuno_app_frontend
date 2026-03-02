@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../../../shared/styles/app_colors.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../providers/clipboard_provider.dart';
 
-class HomeBottomNavBar extends StatelessWidget {
+
+class HomeBottomNavBar extends ConsumerWidget {
   final int currentIndex;
   final Function(int) onTap;
 
@@ -12,7 +15,9 @@ class HomeBottomNavBar extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final clipboard = ref.watch(clipboardProvider);
+
     return BottomNavigationBar(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       type: BottomNavigationBarType.fixed,
@@ -31,7 +36,11 @@ class HomeBottomNavBar extends StatelessWidget {
           label: 'Favoritos',
         ),
         BottomNavigationBarItem(
-          icon: Icon(Icons.add_circle, color: Theme.of(context).textTheme.bodyMedium?.color, size: 40),
+          icon: Icon(
+            clipboard.isActive ? Icons.content_paste : Icons.add_circle, 
+            color: Theme.of(context).textTheme.bodyMedium?.color, 
+            size: 40
+          ),
           label: '',
         ),
         BottomNavigationBarItem(
@@ -40,7 +49,7 @@ class HomeBottomNavBar extends StatelessWidget {
         ),
         BottomNavigationBarItem(
           icon: Icon(Icons.settings),
-          label: 'Configuración',
+          label: 'Opciones',
         ),
       ],
     );

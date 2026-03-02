@@ -1,13 +1,15 @@
-import 'package:flutter/material.dart';
-import '../../../../shared/styles/app_colors.dart';
-import '../../../../shared/styles/text_styles.dart';
+import 'package:flutter/material.dart'; //*
+import 'package:flutter_riverpod/flutter_riverpod.dart'; //*
+import '../../../../shared/styles/app_colors.dart'; //*
+import '../../../../shared/styles/text_styles.dart'; //*
+import '../../../auth/presentation/providers/auth_providers.dart'; //*
 import '../pages/task_management_page.dart';
 
-class ProfileMenuBottomSheet extends StatelessWidget {
+class ProfileMenuBottomSheet extends ConsumerWidget { //*
   const ProfileMenuBottomSheet({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) { //*
     return Container(
       decoration: BoxDecoration(
         color: Theme.of(context).scaffoldBackgroundColor,
@@ -45,7 +47,9 @@ class ProfileMenuBottomSheet extends StatelessWidget {
           
           const Divider(height: 32, thickness: 1, color: AppColors.inputBackground),
           
-          _buildMenuItem(context, Icons.logout, 'Cerrar sesión', () {}),
+          _buildMenuItem(context, Icons.logout, 'Cerrar sesión', () { //*
+            ref.read(authProvider.notifier).logout(); //*
+          }),
           
           const SizedBox(height: 16),
         ],

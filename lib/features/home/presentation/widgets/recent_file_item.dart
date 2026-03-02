@@ -2,17 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../shared/styles/app_colors.dart';
 import 'file_options_bottom_sheet.dart';
+import '../../domain/models/file_metadata.dart';
 
 class RecentFileItem extends StatelessWidget {
   final IconData icon;
-  final String title;
-  final String type;
+  final FileMetadata file;
 
   const RecentFileItem({
     super.key,
     required this.icon,
-    required this.title,
-    required this.type,
+    required this.file,
   });
 
   @override
@@ -30,7 +29,7 @@ class RecentFileItem extends StatelessWidget {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: Theme.of(context).scaffoldBackgroundColor, // Was inputBackground. Let's use scaffold or something darker?
+              color: Theme.of(context).scaffoldBackgroundColor,
               borderRadius: BorderRadius.circular(8),
             ),
             child: Icon(icon, color: Theme.of(context).textTheme.bodyMedium?.color),
@@ -41,7 +40,7 @@ class RecentFileItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  title,
+                  file.name,
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
@@ -49,7 +48,7 @@ class RecentFileItem extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  type,
+                  file.fileType,
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 14,
                     fontWeight: FontWeight.w400,
@@ -66,7 +65,7 @@ class RecentFileItem extends StatelessWidget {
                 context: context,
                 backgroundColor: Colors.transparent,
                 isScrollControlled: true, // Allows the sheet to take up required height
-                builder: (context) => const FileOptionsBottomSheet(),
+                builder: (context) => FileOptionsBottomSheet(file: file),
               );
             },
             color: Theme.of(context).iconTheme.color ?? Theme.of(context).textTheme.bodyMedium?.color,
